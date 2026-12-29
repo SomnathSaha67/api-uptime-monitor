@@ -1,7 +1,7 @@
 """Show the saved results through an API."""
 
 from contextlib import closing
-from fastapi import FASTAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
 import database

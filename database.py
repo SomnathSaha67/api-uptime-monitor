@@ -7,17 +7,19 @@ DB = "uptime.db"
 
 
 def now():
-  return datetime.now(timezone.utc).isofformat(timespec="seconds")
+  return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def open_db(path=DB):
   db = sqlite3.connect(path)
   db.row_factory = sqlite3.Row    # read columns by name
   db.execute("PRAGMA journal_mode=WAL")    # API can read while monitor writes
-  db.executesript("""
+  db.executescript("""
       CREATE TABLE IF NOT EXISTS checks (
-                  id INTEGER PRIARY KEY, url TEXT, location TEXT, checked_at TEXT,
+                  id INTEGER PRIMARY KEY, url TEXT, location TEXT, checked_at TEXT,
                   ok INTEGER, status_code INTEGER, response_ms REAL, error TEXT); 
+      CREATE TABLE IF NOT EXISTS alerts (
+                  id INTEGER PRIMARY KEY, url TEXT, created_at TEXT, message TEXT);
 """)
   return db
 

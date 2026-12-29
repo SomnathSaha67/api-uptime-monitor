@@ -12,7 +12,7 @@ from checker import check
 URLS = [
   "https://pypi.org/pypi/requests/json",
   "https://en.wikipedia.org/api/rest_v1/page/summary/Python_(programming_language)",
-  "https://api.open-meteo.com/v1/forecast?latitude=22.57&longitude88.36&current=temperature_2m",
+  "https://api.open-meteo.com/v1/forecast?latitude=22.57&longitude=88.36&current=temperature_2m",
   "http://localhost:9999",    # fails on purpose to test alerts
   "https://github.com",
   "https://www.google.com",

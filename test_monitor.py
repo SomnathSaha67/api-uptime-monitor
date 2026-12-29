@@ -20,7 +20,7 @@ def db(tmp_path, monkeypatch):
 
 
 def record(db, ok, url=URLS[0]):
-  database.save_check(db, url, ok, 200 if ok else 500, 100 if ok else None, None):
+  database.save_check(db, url, ok, 200 if ok else 500, 100 if ok else None, None)
   return False if ok else alert_if_needed(db, url)
 
 
@@ -32,7 +32,7 @@ def test_one_alert_after_three_failures(db):
 def test_success_resets_the_count(db):
   for ok in [False, False, False, True, False, False, False]:
     record(db, ok)
-  assert len(database.alerts.db) == 2
+  assert len(database.alerts(db)) == 2
 
 
 class Reply:
@@ -68,7 +68,7 @@ def test_api_summary_and_validation(db):
   record(db, True)
   record(db, False)
   client = TestClient(app)
-  assert client.get("/summary").json[0]["uptime_percent"] == 50.0
+  assert client.get("/summary").json()[0]["uptime_percent"] == 50.0
   assert client.get("/history", params={"url": "nope"}).status_code == 404
   bad = client.get("/history", params={"url": URLS[0], "limit": 0})
   assert bad.status_code == 422
